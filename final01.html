@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Janeman | Ashii 2026</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --pink: #ff477e; --gold: #ffca28; --glass: rgba(255, 255, 255, 0.1); }
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { background: #0f0c29; color: white; font-family: 'Poppins', sans-serif; overflow-x: hidden; }
+
+        /* Falling Hearts Background */
+        #heart-rain { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+        .falling-heart { position: absolute; color: var(--pink); opacity: 0.7; animation: fall linear infinite; }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        #star-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background: radial-gradient(circle at center, #24243e 0%, #0f0c29 100%); }
+
+        section { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px; text-align: center; position: relative; z-index: 2; }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 4.5rem; color: var(--gold); text-shadow: 0 0 20px rgba(255, 202, 40, 0.5); }
+        .janeman-tag { font-size: 1.2rem; letter-spacing: 5px; color: var(--pink); text-transform: uppercase; font-weight: 600; margin-bottom: 10px; }
+
+        .timer { display: flex; gap: 15px; margin: 30px 0; }
+        .unit { background: var(--glass); padding: 15px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.1); min-width: 70px; }
+        .unit span { display: block; font-size: 1.8rem; color: var(--gold); font-weight: bold; }
+
+        .game-area { width: 100%; max-width: 400px; height: 300px; background: var(--glass); border-radius: 20px; position: relative; border: 2px solid var(--pink); overflow: hidden; margin-top: 20px; }
+        .cake { position: absolute; font-size: 35px; cursor: pointer; user-select: none; z-index: 100; }
+        
+        #gift { display: none; font-size: 80px; cursor: pointer; animation: pulse 1s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+        #big-reveal { display: none; font-family: 'Dancing Script', cursive; font-size: 3rem; animation: rainbow 2s infinite; margin-top: 20px; }
+        @keyframes rainbow {
+            0% { color: #ff477e; } 33% { color: #ffca28; } 66% { color: #47ffab; } 100% { color: #ff477e; }
+        }
+
+        .letter-card { background: var(--glass); backdrop-filter: blur(15px); padding: 40px; border-radius: 30px; max-width: 600px; border: 1px solid rgba(255,255,255,0.1); }
+        .btn { margin-top: 30px; padding: 15px 40px; border-radius: 50px; background: var(--pink); color: white; text-decoration: none; font-weight: bold; cursor: pointer; border:none;}
+    </style>
+</head>
+<body>
+
+<div id="star-container"></div>
+<div id="heart-rain"></div>
+
+<section id="hero">
+    <div class="janeman-tag">My Only Janeman</div>
+    <h1>Ashii</h1>
+    <div class="timer">
+        <div class="unit"><span id="h">00</span>Hrs</div>
+        <div class="unit"><span id="m">00</span>Min</div>
+        <div class="unit"><span id="s">00</span>Sec</div>
+    </div>
+    <a href="#game" class="btn">Start the Birthday Quest ✨</a>
+</section>
+
+<section id="game">
+    <h2 style="color: var(--gold);">The Cake Collection 🎂</h2>
+    <p>Catch 10 cakes to unlock your surprise!</p>
+    <p style="font-weight: bold; margin-top: 10px;">Cakes: <span id="score">0</span>/10</p>
+    <div class="game-area" id="canvas"></div>
+    <div id="gift" onclick="theGrandReveal()">🎁</div>
+    <div id="big-reveal">I LOVE YOU ASHIIII ❤️</div>
+    <a href="#message" class="btn" id="to-letter" style="display:none;">Read My Heart 💌</a>
+</section>
+
+<section id="message">
+    <div class="letter-card">
+        <h2 style="color: var(--gold); font-family: 'Dancing Script'; font-size: 2.5rem; margin-bottom: 20px;">To My Bestie,</h2>
+        <p>Tomorrow is one of my favorite days because it’s the day you were born! 🥳 You are my **Janeman**, my constant, and I am so grateful for you.</p>
+        <br>
+        <p>Remember: **I will never forget you.** No matter where life takes us, you have a permanent place in my heart. I have loved you, I love you now, and I will always love you. ✨</p>
+        <br>
+        <p>Happy Birthday, Ashii! YIPPIE! 🎈</p>
+    </div>
+</section>
+
+<script>
+    // Heart Rain Logic
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('falling-heart');
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+        heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+        document.getElementById('heart-rain').appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 5000);
+    }
+    setInterval(createHeart, 300);
+
+    // Countdown Logic
+    const target = new Date("Feb 26, 2026 00:00:00").getTime();
+    setInterval(() => {
+        const now = new Date().getTime();
+        const d = target - now;
+        document.getElementById('h').innerText = Math.max(0, Math.floor((d % (86400000)) / 3600000));
+        document.getElementById('m').innerText = Math.max(0, Math.floor((d % 3600000) / 600000));
+        document.getElementById('s').innerText = Math.max(0, Math.floor((d % 60000) / 1000));
+    }, 1000);
+
+    // Game Logic
+    let cakes = 0;
+    const canvas = document.getElementById('canvas');
+    function spawn() {
+        if(cakes >= 10) return;
+        const c = document.createElement('div');
+        c.className = 'cake';
+        c.innerHTML = '🎂';
+        c.style.left = Math.random()*85 + '%';
+        c.style.top = Math.random()*85 + '%';
+        c.onclick = () => {
+            cakes++;
+            document.getElementById('score').innerText = cakes;
+            c.remove();
+            if(cakes < 10) spawn();
+            else { 
+                canvas.style.display = 'none';
+                document.getElementById('gift').style.display = 'block';
+                confetti({particleCount: 150, spread: 70});
+            }
+        };
+        canvas.appendChild(c);
+    }
+    spawn();
+
+    function theGrandReveal() {
+        document.getElementById('gift').style.display = 'none';
+        document.getElementById('big-reveal').style.display = 'block';
+        document.getElementById('to-letter').style.display = 'inline-block';
+        var end = Date.now() + (5 * 1000);
+        (function frame() {
+            confetti({ particleCount: 7, angle: 60, spread: 55, origin: { x: 0 } });
+            confetti({ particleCount: 7, angle: 120, spread: 55, origin: { x: 1 } });
+            if (Date.now() < end) requestAnimationFrame(frame);
+        }());
+    }
+</script>
+</body>
+</html>
